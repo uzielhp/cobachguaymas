@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laboratorio de Fórmulas</title>
+    <title>JMMT Guaymas</title>
     
     <!-- Fonts: Inter (Modern Standard) & Material Symbols (Light weight) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -289,30 +289,19 @@
     </style>
 </head>
 <body>
-
     <!-- Minimal Navbar -->
     <nav class="navbar">
         <div class="brand">
             <span class="material-symbols-rounded" style="color: var(--accent-color);">calculate</span>
-            COBACH <span style="font-weight: 400; color: var(--text-secondary);">Maytorena Tapia</span>
-        </div>
-        <!-- Simple link or status -->
-        <div style="font-size: 0.8rem; font-weight: 500; display: flex; align-items: center; gap: 6px;">
-            <span style="width: 8px; height: 8px; background: #10b981; border-radius: 50%; display: inline-block;"></span>
-            Sistema IA en línea
-        </div>
+            COBACH <span style="font-weight: 400; color: var(--text-secondary);">José María Maytorena Tapia</span>
+        </div>        
     </nav>
 
     <!-- Header Section -->
     <header class="header-section">
-        <div class="tag">
-            <span class="material-symbols-rounded" style="font-size: 14px;">auto_awesome</span>
-            Actividad Inteligente
-        </div>
-        <h1>Traductor de Fórmulas</h1>
+        <h1>Hojas de cálculo (USAEHC)</h1>
         <p style="margin-top: 0.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
-            Convierte el lenguaje matemático a sintaxis de hoja de cálculo. 
-            Utiliza el asistente para validar tu lógica en tiempo real.
+            Convierte el lenguaje matemático a sintaxis de hoja de cálculo.            
         </p>
     </header>
 
@@ -321,58 +310,59 @@
         <!-- Sidebar: Context & Tools -->
         <aside>
             <!-- Instructions -->
-            <div class="card">
-                <h2 style="font-size: 1rem; margin-bottom: 0.75rem;">1. Lógica</h2>
+            <!--<div class="card">
+                <h2 style="font-size: 1rem; margin-bottom: 0.75rem;">1. Operadores aritméticos</h2>
                 <p style="font-size: 0.9rem; margin-bottom: 1rem;">
                     Piensa antes de escribir. Usa los operadores estándar:
                 </p>
                 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">+</code>
+                    <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">-</code>
                     <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">*</code>
                     <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">/</code>
                     <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">^</code>
                     <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">()</code>
                 </div>
-            </div>
+            </div>-->
 
             <!-- Prompts -->
             <div class="card">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-                    <h2 style="font-size: 1rem;">Copiloto IA</h2>
+                    <h2 style="font-size: 1rem;">Operadores</h2>
                     <span class="material-symbols-rounded" style="font-size: 1.2rem; color: var(--text-secondary);">smart_toy</span>
                 </div>
 
                 <!-- Prompt 1 -->
-                <div class="prompt-item">
-                    <span class="prompt-label">Rectángulo</span>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary);" id="prompt1">
-                        Actúa como experto en Excel. Quiero calcular el perímetro de un rectángulo. Longitud en B5, anchura en B6. Si escribo =B5+B6*2, ¿es correcto?
+                <div class="prompt-item" style="background: white;">
+                    <span class="prompt-label">Aritméticos</span>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;" id="prompt1">
+                        Piensa antes de escribir. Usa los operadores aritméticos
                     </p>
-                    <button class="btn-icon" onclick="copyToClipboard('prompt1')" style="position: absolute; top: 0.5rem; right: 0.5rem;">
-                        <span class="material-symbols-rounded" style="font-size: 1rem;">content_copy</span>
-                    </button>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">+</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">-</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">*</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">/</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">^</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">()</code>
+                    </div>                    
                 </div>
 
                 <!-- Prompt 2 -->
-                <div class="prompt-item">
-                    <span class="prompt-label">Trapecio</span>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary);" id="prompt2">
-                        Necesito la fórmula Excel para el área de un trapecio: ((B+b)*h)/2. Supón BaseMayor=A2, BaseMenor=B2, Altura=C2.
+                <div class="prompt-item" style="background: white;">
+                    <span class="prompt-label">Comparación</span>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;" id="prompt2">
+                        Piensa antes de escribir. Usa los operadores de comparación
                     </p>
-                    <button class="btn-icon" onclick="copyToClipboard('prompt2')" style="position: absolute; top: 0.5rem; right: 0.5rem;">
-                        <span class="material-symbols-rounded" style="font-size: 1rem;">content_copy</span>
-                    </button>
-                </div>
-
-                 <!-- Prompt 3 -->
-                 <div class="prompt-item">
-                    <span class="prompt-label">Esfera</span>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary);" id="prompt3">
-                        ¿Cómo represento el número PI en Excel? Dame la fórmula del volumen de una esfera (4/3*pi*r^3) si el radio está en A5.
-                    </p>
-                    <button class="btn-icon" onclick="copyToClipboard('prompt3')" style="position: absolute; top: 0.5rem; right: 0.5rem;">
-                        <span class="material-symbols-rounded" style="font-size: 1rem;">content_copy</span>
-                    </button>
-                </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">=</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&lt</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&gt</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&lt=</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&gt=</code>
+                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&lt&gt</code>
+                    </div>
+                </div>                
             </div>
         </aside>
 
@@ -458,10 +448,7 @@
                     <div>
                         <h2>Parte B: Disección</h2>
                         <p style="font-size: 0.85rem;">Identifica Variables, Constantes y Operadores.</p>
-                    </div>
-                    <button class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;" onclick="askAIDissection()">
-                        <span class="material-symbols-rounded" style="font-size: 1rem;">help</span> Ayuda
-                    </button>
+                    </div>                   
                 </div>
 
                 <div id="dissection-feedback" class="ai-feedback" style="margin-bottom: 1.5rem;">
@@ -478,12 +465,27 @@
                     <div></div>
                 </div>
 
+                <!-- Row Ejemplo B -->
+                 <!-- Example -->                
+                <div class="part-b-row">
+                    <div style="font-weight: 500; font-size: 0.9rem; color: var(--accent-color);">EJEMPLO: Triángulo</div>
+                    <div class="input-group" style="background: transparent; border-color: #d1d5db; border-style: dashed;">
+                        <span class="sheet-font" style="color: var(--text-secondary);">B5,B6</span>
+                    </div>
+                    <div class="input-group" style="background: transparent; border-color: #d1d5db; border-style: dashed;">
+                        <span class="sheet-font" style="color: var(--text-secondary);">2</span>
+                    </div>
+                    <div class="input-group" style="background: transparent; border-color: #d1d5db; border-style: dashed;">
+                        <span class="sheet-font" style="color: var(--text-secondary);">*,/</span>
+                    </div>                                 
+                </div>
+
                 <!-- Row 1 B -->
                 <div class="part-b-row">
                     <div style="font-weight: 500; font-size: 0.9rem;">Rectángulo</div>
-                    <div class="input-group"><input type="text" id="b-rect-vars" class="input-minimal" placeholder="Ej: B5"></div>
-                    <div class="input-group"><input type="text" id="b-rect-const" class="input-minimal" placeholder="Ej: 2"></div>
-                    <div class="input-group"><input type="text" id="b-rect-ops" class="input-minimal" placeholder="Ej: +"></div>
+                    <div class="input-group"><input type="text" id="b-rect-vars" class="input-minimal"></div>
+                    <div class="input-group"><input type="text" id="b-rect-const" class="input-minimal"></div>
+                    <div class="input-group"><input type="text" id="b-rect-ops" class="input-minimal"></div>
                     <button class="btn-icon" onclick="verifyDissection('rect')" title="Verificar con IA">
                         <span class="material-symbols-rounded" style="color: var(--accent-color);">check_circle</span>
                     </button>
@@ -583,7 +585,7 @@
 
     <script>
         // --- CONFIGURACIÓN ---
-        const apiKey = ""; // API Key handled by environment
+        const apiKey = "AIzaSyC-__Y4d827_bLyQC7PGb3XkxGz4PIM1uc"; // API Key handled by environment
         const model = "gemini-2.5-flash-preview-09-2025";
         
         // Contextos de los problemas para la IA
@@ -652,7 +654,7 @@
 
             const context = problemContexts[type];
             const prompt = `
-                Actúa como un profesor de informática de bachillerato amigable.
+                Actúa como un profesor de informática de bachillerato. Sé muy breve y claro.
                 El estudiante está aprendiendo Excel.
                 Problema: ${context.name}.
                 Variables dadas: ${context.vars}.
@@ -676,7 +678,7 @@
             const prompt = `
                 Explica brevemente a un estudiante de bachillerato la diferencia entre una Variable, Constante y Operador en Excel.
                 Usa el ejemplo =B5*B6/2.
-                Sé muy breve y claro. Usa bullet points.
+                Sé muy breve y claro.
             `;
 
             const aiResponse = await callGemini(prompt);
@@ -703,7 +705,7 @@
 
             const context = problemContexts[type];
             const prompt = `
-                Actúa como profesor. Revisa si el alumno identificó correctamente las partes de la fórmula Excel para: ${context.name}.
+                Actúa como profesor. Sé muy breve y claro. Revisa si el alumno identificó correctamente las partes de la fórmula Excel para: ${context.name}.
                 Contexto: ${context.name}, Vars: ${context.vars}.
                 Alumno identificó - Vars: "${vars}", Const: "${consts}", Ops: "${ops}".
                 Analiza brevemente.
@@ -730,7 +732,7 @@
                 Contexto: Jerarquía de operaciones en Excel.
                 Pregunta: ¿Por qué en =B5*B6/2 no hay paréntesis y en =(A2+B2)*C2/2 sí?
                 Respuesta estudiante: "${userText}"
-                Califica (Correcta/Incorrecta) y explica en 1 frase amigable.
+                Califica (Correcta/Incorrecta).
             `;
 
             const aiResponse = await callGemini(prompt);
