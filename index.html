@@ -1,839 +1,279 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JMMT Guaymas</title>
-    
-    <!-- Fonts: Inter (Modern Standard) & Material Symbols (Light weight) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0,0" />
-    
-    <!-- Marked library -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página UAHP</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Importar estilos de Swiper.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
-    <style>
-        :root {
-            /* Minimalist Palette */
-            --bg-page: #fafafa;         /* Very light grey background */
-            --bg-card: #ffffff;         /* Pure white cards */
-            --text-primary: #111827;    /* Almost black */
-            --text-secondary: #6b7280;  /* Cool grey */
-            --border-subtle: #e5e7eb;   /* Light border */
-            
-            --accent-color: #2563eb;    /* International Klein Blue */
-            --accent-hover: #1d4ed8;
-            
-            --radius-md: 12px;
-            --radius-sm: 8px;
-            
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-        }
+  <style>
+    /* Estilos generales del fondo y la tipografía */
+    .galeria {      
+      display: flex;
+      align-items: center;
+      min-height: 90vh;
+    }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-primary);
-            margin: 0;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
+    /* Contenedor principal del carrusel */
+    .swiper {
+      width: 100%;      
+      padding-bottom: 50px; /* Espacio para los puntos de paginación */
+    }
 
-        /* --- Typography --- */
-        h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.025em; }
-        h1 { font-size: 2.25rem; line-height: 2.5rem; }
-        h2 { font-size: 1.25rem; }
-        p { margin: 0; color: var(--text-secondary); }
-        .sheet-font { font-family: 'Courier New', monospace; letter-spacing: -0.5px; }
+    /* Estilo individual de cada tarjeta (slide) */
+    .swiper-slide {
+      width: 700px; /* Ancho base de la imagen principal */
+      height: 500px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background-color: rgba(var(--bs-dark-rgb));
+      box-shadow: 0 10px 10px rgba(0,0,0,0.5);
+      /* Transición suave al cambiar de estado */
+      transition: all 0.3s ease;
+    }
 
-        /* --- Layout --- */
-        .navbar {
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 1rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-weight: 600;
-            font-size: 1rem;
-        }
+    /* Imagen dentro de la tarjeta */
+    .swiper-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-        .container {
-            max-width: 1024px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 2rem;
-        }
+    /* Capa oscura para las tarjetas inactivas (las que están al fondo) */
+    .swiper-slide::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6); /* Oscurece al 60% */
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
 
-        /* --- Components --- */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow-sm);
-        }
+    /* Quitar la capa oscura solo a la tarjeta activa (la del centro) */
+    .swiper-slide-active::after {
+      opacity: 0;
+    }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.5rem 1rem;
-            border-radius: var(--radius-sm);
-            font-size: 0.875rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
-            gap: 0.5rem;
-        }
-        .btn-primary {
-            background-color: var(--text-primary); /* Modern minimalist black button */
-            color: white;
-        }
-        .btn-primary:hover {
-            background-color: black;
-            transform: translateY(-1px);
-        }
-        .btn-secondary {
-            background-color: white;
-            border-color: var(--border-subtle);
-            color: var(--text-primary);
-        }
-        .btn-secondary:hover {
-            border-color: var(--text-secondary);
-            background-color: #f9fafb;
-        }
-        .btn-icon {
-            padding: 0.5rem;
-            border-radius: 50%;
-            color: var(--text-secondary);
-            background: transparent;
-            border: none;
-            cursor: pointer;
-        }
-        .btn-icon:hover {
-            background-color: #f3f4f6;
-            color: var(--text-primary);
-        }
+    /* Contenedor del texto inferior */
+    .slide-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 80px 30px 25px; /* Padding alto arriba para un degradado suave */
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 40%, transparent 100%);
+      color: #ffffff;
+      box-sizing: border-box;
+      z-index: 2;
+      opacity: 0; /* Oculto por defecto */
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: translateY(10px);
+    }
 
-        .input-group {
-            display: flex;
-            align-items: center;
-            background: #f9fafb;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 0.25rem 0.5rem;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .input-group:focus-within {
-            border-color: var(--accent-color);
-            background: white;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-        .input-minimal {
-            border: none;
-            background: transparent;
-            width: 100%;
-            padding: 0.5rem;
-            font-size: 0.9rem;
-            outline: none;
-            color: var(--text-primary);
-        }
+    /* Mostrar el texto solo en la tarjeta activa */
+    .swiper-slide-active .slide-info {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        /* --- Section Specifics --- */
-        .header-section {
-            text-align: center;
-            padding: 3rem 1rem;
-        }
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-            background-color: #eff6ff;
-            color: var(--accent-color);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
+    /* Estilos de la tipografía del texto */
+    .slide-info h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
 
-        /* --- Prompts Area --- */
-        .prompt-item {
-            padding: 1rem;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            margin-bottom: 0.75rem;
-            position: relative;
-            background: #fafafa;
-        }
-        .prompt-label {
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.25rem;
-            display: block;
-        }
+    .slide-info p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #d1d5db;
+      /* Truncar texto a 2 líneas como en la imagen */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        /* --- Data Grid --- */
-        .row-item {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 2fr;
-            gap: 1.5rem;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--border-subtle);
-            align-items: start;
-        }
-        .row-item:last-child { border-bottom: none; }
-        
-        .part-b-row {
-            display: grid;
-            grid-template-columns: 0.8fr 1fr 1fr 1fr auto;
-            gap: 0.75rem;
-            align-items: center;
-            padding: 1rem;
-            background: #f9fafb;
-            border-radius: var(--radius-sm);
-            margin-bottom: 0.75rem;
-            border: 1px solid transparent;
-        }
-        .part-b-row:hover {
-            border-color: var(--border-subtle);
-            background: white;
-            box-shadow: var(--shadow-sm);
-        }
+    /* Personalización de los controles (flechas) */
+    .swiper-button-next, .swiper-button-prev {
+      color: #ffffff;
+      opacity: 0.7;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+      --swiper-navigation-size: 35px; /* Tamaño de la flecha */
+      padding: 20px;
+    }
 
-        /* --- AI Feedback --- */
-        .ai-feedback {
-            margin-top: 0.75rem;
-            padding: 1rem;
-            background-color: #f0fdf4;
-            border-left: 3px solid #16a34a;
-            border-radius: 4px;
-            font-size: 0.875rem;
-            color: #166534;
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-        .ai-feedback.error {
-            background-color: #fef2f2;
-            border-left-color: #dc2626;
-            color: #991b1b;
-        }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .swiper-button-next:hover, .swiper-button-prev:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
 
-        /* --- Modals --- */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(255,255,255,0.8);
-            backdrop-filter: blur(4px);
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s;
-        }
-        .modal-overlay.open { opacity: 1; pointer-events: auto; }
-        .modal-content {
-            background: white;
-            width: 100%;
-            max-width: 600px;
-            border-radius: var(--radius-md);
-            padding: 2rem;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            border: 1px solid var(--border-subtle);
-        }
+    /* Posicionar flechas más hacia los bordes */
+    .swiper-button-prev { left: 4%; }
+    .swiper-button-next { right: 4%; }
 
-        /* --- Loading --- */
-        .typing-indicator span {
-            display: inline-block;
-            width: 4px;
-            height: 4px;
-            background-color: var(--text-primary);
-            border-radius: 50%;
-            animation: typing 1.4s infinite ease-in-out both;
-            margin: 0 2px;
-        }
-        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
-        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+    /* Personalización de los puntos de paginación (dots) */
+    .swiper-pagination-bullet {      
+      opacity: 1;
+      transform: scale(1.1);
+      width: 8px;
+      height: 8px;
+      margin: 0 6px !important;
+      transition: all 0.3s ease;
+    }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .container { grid-template-columns: 1fr; }
-            .row-item, .part-b-row { grid-template-columns: 1fr; gap: 0.5rem; }
-            .part-b-row button { justify-self: end; }
-        }
-    </style>
+    .swiper-pagination-bullet-active {
+      background-color: #ffffff; /* Color blanco activo */
+      width: 8px;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    /* Adaptabilidad para pantallas móviles */
+    @media (max-width: 768px) {
+      .swiper-slide {
+          width: 85%; /* En móvil ocupa casi todo el ancho */
+          height: 300px;
+      }
+      .swiper-button-next, .swiper-button-prev {
+          display: none; /* Ocultar flechas en móvil, usar swipe táctil */
+      }
+      .slide-info h2 { font-size: 1.3rem; }
+      .slide-info p { font-size: 0.85rem; }
+    }
+  </style>
 </head>
-<body>
-    <!-- Minimal Navbar -->
-    <nav class="navbar">
-        <div class="brand">
-            <span class="material-symbols-rounded" style="color: var(--accent-color);">calculate</span>
-            COBACH <span style="font-weight: 400; color: var(--text-secondary);">José María Maytorena Tapia</span>
-        </div>        
-    </nav>
-
-    <!-- Header Section -->
-    <header class="header-section">
-        <h1>Hojas de cálculo (USAEHC)</h1>
-        <p style="margin-top: 0.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
-            Convierte el lenguaje matemático a sintaxis de hoja de cálculo.            
-        </p>
-    </header>
-
-    <div class="container">
-        
-        <!-- Sidebar: Context & Tools -->
-        <aside>
-            <!-- Instructions -->
-            <!--<div class="card">
-                <h2 style="font-size: 1rem; margin-bottom: 0.75rem;">1. Operadores aritméticos</h2>
-                <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-                    Piensa antes de escribir. Usa los operadores estándar:
-                </p>
-                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">+</code>
-                    <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">-</code>
-                    <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">*</code>
-                    <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">/</code>
-                    <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">^</code>
-                    <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">()</code>
-                </div>
-            </div>-->
-
-            <!-- Prompts -->
-            <div class="card">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-                    <h2 style="font-size: 1rem;">Operadores</h2>
-                    <span class="material-symbols-rounded" style="font-size: 1.2rem; color: var(--text-secondary);">smart_toy</span>
-                </div>
-
-                <!-- Prompt 1 -->
-                <div class="prompt-item" style="background: white;">
-                    <span class="prompt-label">Aritméticos</span>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;" id="prompt1">
-                        Piensa antes de escribir. Usa los operadores aritméticos
-                    </p>
-                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">+</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">-</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">*</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">/</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">^</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">()</code>
-                    </div>                    
-                </div>
-
-                <!-- Prompt 2 -->
-                <div class="prompt-item" style="background: white;">
-                    <span class="prompt-label">Comparación</span>
-                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;" id="prompt2">
-                        Piensa antes de escribir. Usa los operadores de comparación
-                    </p>
-                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">=</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&lt</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&gt</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&lt=</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&gt=</code>
-                        <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem;">&lt&gt</code>
-                    </div>
-                </div>                
-            </div>
-        </aside>
-
-        <!-- Main Workspace -->
-        <main>
-            <!-- Part A -->
-            <section class="card">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem;">
-                    <h2>Parte A: Traducción</h2>
-                    <span class="material-symbols-rounded" style="color: var(--text-secondary);">grid_view</span>
-                </div>
-
-                <!-- Example -->
-                <div class="row-item" style="background-color: #f9fafb; padding: 1rem; border-radius: 8px;">
-                    <div>
-                        <div style="font-weight: 600; font-size: 0.9rem; color: var(--accent-color);">EJEMPLO: Triángulo</div>
-                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Base(B5), Alt(B6)</div>
-                    </div>
-                    <div style="font-family: serif; font-style: italic; color: var(--text-secondary);">B · H / 2</div>
-                    <div class="input-group" style="background: transparent; border-color: #d1d5db; border-style: dashed;">
-                        <span class="sheet-font" style="color: var(--text-secondary);">=B5*B6/2</span>
-                    </div>
-                </div>
-
-                <!-- 1. Rectángulo -->
-                <div class="row-item">
-                    <div>
-                        <div style="font-weight: 500; font-size: 0.95rem;">1. Rectángulo</div>
-                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Largo(B5), Ancho(B6)</div>
-                    </div>
-                    <div style="font-family: serif; font-style: italic;">2L + 2A</div>
-                    <div>
-                        <div class="input-group">
-                            <input type="text" id="input-rect" class="input-minimal sheet-font" placeholder="Escribe la fórmula...">
-                            <button class="btn-icon" onclick="verifyWithAI('rect')" title="Verificar con IA">
-                                <span class="material-symbols-rounded" style="color: var(--accent-color);">check_circle</span>
-                            </button>
-                        </div>
-                        <div id="feedback-rect" class="ai-feedback"></div>
-                    </div>
-                </div>
-
-                <!-- 2. Trapecio -->
-                <div class="row-item">
-                    <div>
-                        <div style="font-weight: 500; font-size: 0.95rem;">2. Trapecio</div>
-                        <div style="font-size: 0.8rem; color: var(--text-secondary);">B.May(A2), B.Men(B2)</div>
-                    </div>
-                    <div style="font-family: serif; font-style: italic;">(B + b) · h / 2</div>
-                    <div>
-                        <div class="input-group">
-                            <input type="text" id="input-trap" class="input-minimal sheet-font" placeholder="Escribe la fórmula...">
-                            <button class="btn-icon" onclick="verifyWithAI('trap')" title="Verificar con IA">
-                                <span class="material-symbols-rounded" style="color: var(--accent-color);">check_circle</span>
-                            </button>
-                        </div>
-                        <div id="feedback-trap" class="ai-feedback"></div>
-                    </div>
-                </div>
-
-                <!-- 3. Esfera -->
-                <div class="row-item">
-                    <div>
-                        <div style="font-weight: 500; font-size: 0.95rem;">3. Esfera</div>
-                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Radio(A5)</div>
-                    </div>
-                    <div style="font-family: serif; font-style: italic;">4/3 · &pi; · r&sup3;</div>
-                    <div>
-                        <div class="input-group">
-                            <input type="text" id="input-sphere" class="input-minimal sheet-font" placeholder="Escribe la fórmula...">
-                            <button class="btn-icon" onclick="verifyWithAI('sphere')" title="Verificar con IA">
-                                <span class="material-symbols-rounded" style="color: var(--accent-color);">check_circle</span>
-                            </button>
-                        </div>
-                        <div id="feedback-sphere" class="ai-feedback"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Part B -->
-            <section class="card">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <div>
-                        <h2>Parte B: Disección</h2>
-                        <p style="font-size: 0.85rem;">Identifica Variables, Constantes y Operadores.</p>
-                    </div>                   
-                </div>
-
-                <div id="dissection-feedback" class="ai-feedback" style="margin-bottom: 1.5rem;">
-                    <strong style="display: block; margin-bottom: 0.5rem; color: #166534;">Tip del Profesor:</strong>
-                    <div id="dissection-content"></div>
-                </div>
-
-                <!-- Headers (Hidden on mobile) -->
-                <div style="display: grid; grid-template-columns: 0.8fr 1fr 1fr 1fr 32px; gap: 0.75rem; padding: 0 1rem; margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">
-                    <div>Cuerpo</div>
-                    <div>Variables</div>
-                    <div>Constantes</div>
-                    <div>Operadores</div>
-                    <div></div>
-                </div>
-
-                <!-- Row Ejemplo B -->
-                 <!-- Example -->                
-                <div class="part-b-row">
-                    <div style="font-weight: 500; font-size: 0.9rem; color: var(--accent-color);">EJEMPLO: Triángulo</div>
-                    <div class="input-group" style="background: transparent; border-color: #d1d5db; border-style: dashed;">
-                        <span class="sheet-font" style="color: var(--text-secondary);">B5,B6</span>
-                    </div>
-                    <div class="input-group" style="background: transparent; border-color: #d1d5db; border-style: dashed;">
-                        <span class="sheet-font" style="color: var(--text-secondary);">2</span>
-                    </div>
-                    <div class="input-group" style="background: transparent; border-color: #d1d5db; border-style: dashed;">
-                        <span class="sheet-font" style="color: var(--text-secondary);">*,/</span>
-                    </div>                                 
-                </div>
-
-                <!-- Row 1 B -->
-                <div class="part-b-row">
-                    <div style="font-weight: 500; font-size: 0.9rem;">Rectángulo</div>
-                    <div class="input-group"><input type="text" id="b-rect-vars" class="input-minimal"></div>
-                    <div class="input-group"><input type="text" id="b-rect-const" class="input-minimal"></div>
-                    <div class="input-group"><input type="text" id="b-rect-ops" class="input-minimal"></div>
-                    <button class="btn-icon" onclick="verifyDissection('rect')" title="Verificar con IA">
-                        <span class="material-symbols-rounded" style="color: var(--accent-color);">check_circle</span>
-                    </button>
-                    <div id="feedback-b-rect" class="ai-feedback" style="grid-column: 1 / -1;"></div>
-                </div>
-
-                <!-- Row 2 B -->
-                <div class="part-b-row">
-                    <div style="font-weight: 500; font-size: 0.9rem;">Trapecio</div>
-                    <div class="input-group"><input type="text" id="b-trap-vars" class="input-minimal"></div>
-                    <div class="input-group"><input type="text" id="b-trap-const" class="input-minimal"></div>
-                    <div class="input-group"><input type="text" id="b-trap-ops" class="input-minimal"></div>
-                    <button class="btn-icon" onclick="verifyDissection('trap')" title="Verificar con IA">
-                        <span class="material-symbols-rounded" style="color: var(--accent-color);">check_circle</span>
-                    </button>
-                    <div id="feedback-b-trap" class="ai-feedback" style="grid-column: 1 / -1;"></div>
-                </div>
-
-                <!-- Row 3 B -->
-                <div class="part-b-row">
-                    <div style="font-weight: 500; font-size: 0.9rem;">Esfera</div>
-                    <div class="input-group"><input type="text" id="b-sphere-vars" class="input-minimal"></div>
-                    <div class="input-group"><input type="text" id="b-sphere-const" class="input-minimal"></div>
-                    <div class="input-group"><input type="text" id="b-sphere-ops" class="input-minimal"></div>
-                    <button class="btn-icon" onclick="verifyDissection('sphere')" title="Verificar con IA">
-                        <span class="material-symbols-rounded" style="color: var(--accent-color);">check_circle</span>
-                    </button>
-                    <div id="feedback-b-sphere" class="ai-feedback" style="grid-column: 1 / -1;"></div>
-                </div>
-            </section>
-
-            <!-- Reflection -->
-            <section class="card" style="border: 1px solid var(--accent-color); background: #f8fafc;">
-                <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--accent-color); display: flex; align-items: center; gap: 0.5rem;">
-                    <span class="material-symbols-rounded">psychology</span> Reflexión Final
-                </h3>
-                <p style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-primary);">
-                    Mira la fórmula del triángulo del ejemplo: <code style="background: #e5e7eb; padding: 2px 4px; border-radius: 4px;">=B5*B6/2</code>. 
-                    ¿Por qué en esa multiplicación NO usamos paréntesis, pero en la suma de las bases del trapecio SÍ son obligatorios?
-                </p>
-                <div class="input-group" style="background: white; border-color: var(--border-subtle);">
-                    <input type="text" id="reflection-input" class="input-minimal" placeholder="Escribe tu conclusión aquí...">
-                    <button class="btn btn-primary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem; margin: 4px;" onclick="verifyReflection()">
-                        Analizar
-                    </button>
-                </div>
-                <div id="reflection-feedback" class="ai-feedback"></div>
-            </section>
-
-            <!-- Actions -->
-            <div style="text-align: right; margin-top: 2rem;">
-                <button class="btn btn-primary" style="padding: 0.75rem 2rem; font-size: 1rem;" onclick="showFinalReport()">
-                    Terminar Actividad <span class="material-symbols-rounded" style="margin-left: 0.5rem;">arrow_forward</span>
-                </button>
-            </div>
-        </main>
+<body style="background-color: rgba(var(--bs-dark-rgb));">
+  <nav class="navbar bg-dark navbar-expand-lg border-bottom" data-bs-theme="dark">    
+    <!--navbar navbar-expand-lg bg-body-tertiary-->
+      <div class="container-fluid">
+      <a class="navbar-brand" href="#">UAHP</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Autobiografía</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Ejercicios</a>
+          </li>          
+        </ul>
+      </div>
     </div>
+  </nav>
 
-    <!-- Modal Report -->
-    <div id="report-overlay" class="modal-overlay">
-        <div class="modal-content">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                <h2>Reporte de Resultados</h2>
-                <button class="btn-icon" onclick="closeReport()"><span class="material-symbols-rounded">close</span></button>
-            </div>
-            
-            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
-                Copia este reporte y pégalo en tu tarea de Google Classroom.
-            </p>
-
-            <div style="margin-bottom: 1rem;">
-                <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem;">Nombre del Estudiante</label>
-                <div class="input-group">
-                    <input type="text" id="student-name" class="input-minimal" placeholder="Escribe tu nombre completo">
-                </div>
-            </div>
-
-            <div style="margin-bottom: 1.5rem;">
-                <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem;">Resumen generado</label>
-                <textarea id="final-report-text" style="width: 100%; height: 200px; padding: 1rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-family: monospace; font-size: 0.85rem; resize: vertical; background: #f9fafb;" readonly></textarea>
-            </div>
-
-            <div style="display: flex; justify-content: flex-end; gap: 1rem;">
-                <button class="btn btn-secondary" onclick="closeReport()">Cancelar</button>
-                <button class="btn btn-primary" onclick="copyAndOpenClassroom()">
-                    Copiar y Abrir Classroom
-                </button>
-            </div>
+  <!-- Contenedor de Swiper -->
+   <div class="galeria">
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+          
+        <!-- Slide 1 -->
+        <div class="swiper-slide">
+          <img src="img1.jpg" alt="Imagen">
+          <div class="slide-info">
+            <h2>Albert Einstein</h2>
+            <p>Considerado el científico más importante del siglo XX, Einstein obtuvo en 1921 el Premio Nobel de Física.</p>
+          </div>
         </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide">
+          <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=1200&auto=format&fit=crop" alt="Póster Spider-Man">
+          <div class="slide-info">
+            <h2>Spider-Man: Far from Home</h2>
+            <p>Following the events of Avengers: Endgame (2019), Spider-Man must step up to take on new threats in a world that has changed forever.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide">
+          <img src="https://images.unsplash.com/photo-1561149877-84d268ba65b8?q=80&w=1200&auto=format&fit=crop" alt="Póster Escuadrón">
+          <div class="slide-info">
+            <h2>The Suicide Squad</h2>
+            <p>Super-villains Harley Quinn, Bloodsport, Peacemaker and a collection of nutty cons at Belle Reve prison join the super-secret, super-shady Task Force X.</p>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="swiper-slide">
+          <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1200&auto=format&fit=crop" alt="Póster Espacial">
+          <div class="slide-info">
+            <h2>Guardians of the Galaxy</h2>
+            <p>A group of intergalactic criminals must pull together to stop a fanatical warrior with plans to purge the universe.</p>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="swiper-slide">
+          <img src="https://images.unsplash.com/photo-1612036782180-6f0b6ce846ce?q=80&w=1200&auto=format&fit=crop" alt="Póster Héroe">
+          <div class="slide-info">
+            <h2>The Batman</h2>
+            <p>When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate the city's hidden corruption.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Paginación (Puntos) -->
+      <div class="swiper-pagination"></div>
+
+      <!-- Flechas de navegación -->
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
     </div>
+  </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" style="position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: #111827; color: white; padding: 0.75rem 1.5rem; border-radius: 999px; font-size: 0.9rem; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
-        <span class="material-symbols-rounded" style="color: #4ade80;">check_circle</span>
-        <span>Copiado al portapapeles</span>
-    </div>
+  <!-- Importar script de Swiper.js -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-    <script>
-        // --- CONFIGURACIÓN ---
-        const apiKey = "AIzaSyC-__Y4d827_bLyQC7PGb3XkxGz4PIM1uc"; // API Key handled by environment
-        const model = "gemini-2.5-flash-preview-09-2025";
-        
-        // Contextos de los problemas para la IA
-        const problemContexts = {
-            'rect': {
-                name: "Perímetro Rectángulo",
-                vars: "Largo=B5, Ancho=B6",
-                correctLogic: "=2*B5 + 2*B6 o =2*(B5+B6)",
-                hint: "Recuerda que el perímetro suma todos los lados. La jerarquía de operaciones es vital."
-            },
-            'trap': {
-                name: "Área Trapecio",
-                vars: "BaseMayor=A2, BaseMenor=B2, Altura=C2",
-                correctLogic: "=(A2+B2)*C2/2",
-                hint: "La suma de las bases debe ocurrir ANTES de multiplicar por la altura."
-            },
-            'sphere': {
-                name: "Volumen Esfera",
-                vars: "Radio=A5",
-                correctLogic: "=4/3*PI()*A5^3",
-                hint: "Usa la función PI() y el operador ^ para elevar al cubo."
-            }
-        };
+  <!-- Inicializar el Slider -->
+  <script>
+    const swiper = new Swiper('.mySwiper', {
+      effect: 'coverflow',        // Efecto visual 3D
+      grabCursor: true,           // Cambia el cursor al pasar por encima
+      centeredSlides: true,       // La imagen activa siempre al centro
+      slidesPerView: 'auto',      // Se adapta al ancho definido en CSS
+      initialSlide: 1,            // Inicia en la segunda imagen (índice 1)
+      loop: true,                 // Carrusel infinito
+      
+      // Configuración matemática del efecto 3D para que se vea plano hacia atrás
+      coverflowEffect: {
+        rotate: 0,              // Sin rotación, se mantienen planas
+        stretch: 50,            // Espacio de solapamiento entre imágenes
+        depth: 150,             // Profundidad (qué tan atrás se van las inactivas)
+        modifier: 1,            // Multiplicador del efecto
+        slideShadows: false,    // Desactivamos sombras de swiper, usamos nuestra capa oscura CSS
+      },
 
-        // --- CORE API FUNCTION ---
-        async function callGemini(prompt) {
-            try {
-                const response = await fetch(
-                    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-                    {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ parts: [{ text: prompt }] }]
-                        })
-                    }
-                );
-                
-                if (!response.ok) throw new Error('Error en la API');
-                
-                const data = await response.json();
-                return data.candidates[0].content.parts[0].text;
-            } catch (error) {
-                console.error("API Error:", error);
-                return "Lo siento, hubo un error de conexión con el cerebro de IA. Inténtalo de nuevo.";
-            }
-        }
+      // Paginación de puntos abajo
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
 
-        // --- FEATURE 1: VERIFICAR FÓRMULA ---
-        async function verifyWithAI(type) {
-            const inputId = `input-${type}`;
-            const feedbackId = `feedback-${type}`;
-            const userFormula = document.getElementById(inputId).value.trim();
-            const feedbackEl = document.getElementById(feedbackId);
-
-            if (!userFormula) {
-                feedbackEl.style.display = 'block';
-                feedbackEl.innerHTML = "⚠️ Por favor escribe una fórmula primero.";
-                feedbackEl.className = "ai-feedback error";
-                return;
-            }
-
-            feedbackEl.style.display = 'block';
-            feedbackEl.className = "ai-feedback";
-            feedbackEl.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div> Analizando...`;
-
-            const context = problemContexts[type];
-            const prompt = `
-                Actúa como un profesor de informática de bachillerato. Sé muy breve y claro.
-                El estudiante está aprendiendo Excel.
-                Problema: ${context.name}.
-                Variables dadas: ${context.vars}.
-                Lógica esperada aproximada: ${context.correctLogic}.
-                El estudiante escribió: "${userFormula}".
-                Analiza si la sintaxis es válida para Excel/Google Sheets y si la lógica matemática es correcta.
-            `;
-
-            const aiResponse = await callGemini(prompt);
-            feedbackEl.innerHTML = marked.parse(aiResponse);
-        }
-
-        // --- FEATURE 2: AYUDA DESGLOSE ---
-        async function askAIDissection() {
-            const contentEl = document.getElementById('dissection-content');
-            const boxEl = document.getElementById('dissection-feedback');
-            
-            boxEl.style.display = 'block';
-            contentEl.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div> Generando explicación...`;
-
-            const prompt = `
-                Explica brevemente a un estudiante de bachillerato la diferencia entre una Variable, Constante y Operador en Excel.
-                Usa el ejemplo =B5*B6/2.
-                Sé muy breve y claro.
-            `;
-
-            const aiResponse = await callGemini(prompt);
-            contentEl.innerHTML = marked.parse(aiResponse);
-        }
-
-        // --- FEATURE 3: VERIFICAR DISECCIÓN ---
-        async function verifyDissection(type) {
-            const vars = document.getElementById(`b-${type}-vars`).value.trim();
-            const consts = document.getElementById(`b-${type}-const`).value.trim();
-            const ops = document.getElementById(`b-${type}-ops`).value.trim();
-            const feedbackEl = document.getElementById(`feedback-b-${type}`);
-
-            if (!vars && !consts && !ops) {
-                feedbackEl.style.display = 'block';
-                feedbackEl.innerHTML = "⚠️ Por favor llena al menos un campo.";
-                feedbackEl.className = "ai-feedback error";
-                return;
-            }
-
-            feedbackEl.style.display = 'block';
-            feedbackEl.className = "ai-feedback";
-            feedbackEl.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div> Verificando componentes...`;
-
-            const context = problemContexts[type];
-            const prompt = `
-                Actúa como profesor. Sé muy breve y claro. Revisa si el alumno identificó correctamente las partes de la fórmula Excel para: ${context.name}.
-                Contexto: ${context.name}, Vars: ${context.vars}.
-                Alumno identificó - Vars: "${vars}", Const: "${consts}", Ops: "${ops}".
-                Analiza brevemente.
-            `;
-
-            const aiResponse = await callGemini(prompt);
-            feedbackEl.innerHTML = marked.parse(aiResponse);
-        }
-
-        // --- FEATURE 4: ANALIZAR REFLEXIÓN ---
-        async function verifyReflection() {
-            const userText = document.getElementById('reflection-input').value.trim();
-            const feedbackEl = document.getElementById('reflection-feedback');
-
-            if (!userText) {
-                alert("Escribe tu reflexión antes de analizarla.");
-                return;
-            }
-
-            feedbackEl.style.display = 'block';
-            feedbackEl.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div> Leyendo tu mente...`;
-
-            const prompt = `
-                Contexto: Jerarquía de operaciones en Excel.
-                Pregunta: ¿Por qué en =B5*B6/2 no hay paréntesis y en =(A2+B2)*C2/2 sí?
-                Respuesta estudiante: "${userText}"
-                Califica (Correcta/Incorrecta).
-            `;
-
-            const aiResponse = await callGemini(prompt);
-            feedbackEl.innerHTML = `<strong>Análisis de IA:</strong><br>` + marked.parse(aiResponse);
-        }
-
-        // --- FEATURE 5: REPORTE ---
-        function showFinalReport() {
-            const safeVal = (id) => document.getElementById(id) ? document.getElementById(id).value || "Sin respuesta" : "-";
-            
-            const reportText = `REPORTE DE ACTIVIDAD: TRADUCTOR DE FÓRMULAS
---------------------------------------------------
-Fecha: ${new Date().toLocaleDateString()}
-
-PARTE A: TRADUCCIÓN DE FÓRMULAS
-1. Rectángulo: ${safeVal('input-rect')}
-2. Trapecio:   ${safeVal('input-trap')}
-3. Esfera:     ${safeVal('input-sphere')}
-
-PARTE B: DISECCIÓN DE COMPONENTES
-1. Rectángulo: Vars[${safeVal('b-rect-vars')}], Const[${safeVal('b-rect-const')}], Ops[${safeVal('b-rect-ops')}]
-2. Trapecio:   Vars[${safeVal('b-trap-vars')}], Const[${safeVal('b-trap-const')}], Ops[${safeVal('b-trap-ops')}]
-3. Esfera:     Vars[${safeVal('b-sphere-vars')}], Const[${safeVal('b-sphere-const')}], Ops[${safeVal('b-sphere-ops')}]
-
-REFLEXIÓN FINAL:
-${safeVal('reflection-input')}
---------------------------------------------------
-COBACH José María Maytorena Tapia`;
-
-            document.getElementById('final-report-text').value = reportText;
-            document.getElementById('report-overlay').classList.add('open');
-        }
-
-        function closeReport() {
-            document.getElementById('report-overlay').classList.remove('open');
-        }
-
-        // --- UTILS & TOASTS ---
-        function fallbackCopyTextToClipboard(text) {
-            var textArea = document.createElement("textarea");
-            textArea.value = text;
-            textArea.style.position = 'fixed';
-            textArea.style.left = '-9999px';
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-            try { document.execCommand('copy'); } 
-            catch (err) { console.error('Fallback copy failed', err); }
-            document.body.removeChild(textArea);
-        }
-
-        function copyToClipboard(elementId) {
-            const text = document.getElementById(elementId).innerText;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(showToast).catch(() => {
-                    fallbackCopyTextToClipboard(text);
-                    showToast();
-                });
-            } else {
-                fallbackCopyTextToClipboard(text);
-                showToast();
-            }
-        }
-        
-        function showToast() {
-            const toastEl = document.getElementById('toast');
-            toastEl.style.transform = 'translateX(-50%) translateY(0)';
-            setTimeout(() => {
-                toastEl.style.transform = 'translateX(-50%) translateY(100px)';
-            }, 3000);
-        }
-
-        function copyAndOpenClassroom() {
-            const reportText = document.getElementById('final-report-text').value;
-            const studentName = document.getElementById('student-name').value;
-
-            if(!studentName) {
-                alert("Por favor escribe tu nombre antes de entregar.");
-                document.getElementById('student-name').focus();
-                return;
-            }
-
-            const finalReport = reportText.replace("[Nombre Pendiente]", studentName);
-            
-            const onSuccess = () => {
-                window.open('https://classroom.google.com/', '_blank');
-                alert("✅ Reporte copiado. Ahora pégalo en Classroom.");
-            };
-
-            const onError = () => alert("Selecciona y copia el texto manualmente.");
-
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(finalReport).then(onSuccess).catch(() => {
-                     try { fallbackCopyTextToClipboard(finalReport); onSuccess(); } 
-                     catch(e) { onError(); }
-                });
-            } else {
-                 try { fallbackCopyTextToClipboard(finalReport); onSuccess(); } 
-                 catch(e) { onError(); }
-            }
-        }
-    </script>
+      // Flechas laterales
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    });
+  </script>
 </body>
 </html>
